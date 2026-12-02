@@ -5,7 +5,10 @@ before:
 env:
   - CGO_ENABLED=0
   - GOPROXY=https://proxy.golang.org
-  - DOCKER_GITHUB_REPO=ghcr.io/project0/external-dns-libdns-webhook
+  # owner/name of the repository being released (GITHUB_REPOSITORY in Actions), so forks
+  # publish to their own ghcr.io namespace
+  - GITHUB_REPO={{ envOrDefault "GITHUB_REPOSITORY" "project0/external-dns-libdns-webhook" }}
+  - DOCKER_GITHUB_REPO=ghcr.io/{{ tolower (envOrDefault "GITHUB_REPOSITORY" "project0/external-dns-libdns-webhook") }}
 project_name: external-dns-libdns-webhook
 
 builds:
@@ -33,7 +36,7 @@ dockers_v2:
       - linux/arm64
     labels:
       org.opencontainers.image.title: "{{ .ProjectName }}"
-      org.opencontainers.image.source: "https://github.com/project0/external-dns-libdns-webhook"
+      org.opencontainers.image.source: "https://github.com/{{ .Env.GITHUB_REPO }}"
       org.opencontainers.image.version: "{{ .Version }}"
       org.opencontainers.image.revision: "{{ .FullCommit }}"
       org.opencontainers.image.created: "{{ .Date }}"
@@ -66,4 +69,4 @@ release:
   # If you want to manually examine the release before its live, uncomment this line:
   # draft: true
   footer: |
-    **Full Changelog**: https://github.com/project0/external-dns-libdns-webhook/compare/{{ .PreviousTag }}...{{ .Tag }}
+    **Full Changelog**: https://github.com/{{ .Env.GITHUB_REPO }}/compare/{{ .PreviousTag }}...{{ .Tag }}
