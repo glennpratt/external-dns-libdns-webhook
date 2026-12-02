@@ -201,5 +201,11 @@
     "name": "fakememory",
     "package": "github.com/project0/external-dns-libdns-webhook/internal/fakememory",
     "description": "In-memory fake provider for testing, records are lost on restart."
+  },
+  {
+    "name": "akamai",
+    "package": "github.com/glennpratt/libdns-akamai",
+    "description": "Akamai Edge DNS is an authoritative DNS service on the Akamai platform.",
+    "url": "https://www.akamai.com/products/edge-dns"
   }
 ]

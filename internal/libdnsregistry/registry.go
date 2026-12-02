@@ -3,6 +3,7 @@
 package libdnsregistry
 
 import (
+	libdnsakamai "github.com/glennpratt/libdns-akamai"
 	libdnsalidns "github.com/libdns/alidns"
 	libdnsautodns "github.com/libdns/autodns"
 	libdnsbunny "github.com/libdns/bunny"
@@ -40,6 +41,11 @@ import (
 )
 
 var registry = RegistryStore{
+	"akamai": &RegistryProvider{
+		Init: func(conf [][]byte) (Provider, error) {
+			return initProvider[libdnsakamai.Provider](conf)
+		},
+	},
 	"alidns": &RegistryProvider{
 		Init: func(conf [][]byte) (Provider, error) {
 			return initProvider[libdnsalidns.Provider](conf)

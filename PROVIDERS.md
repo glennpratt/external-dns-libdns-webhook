@@ -6,6 +6,7 @@ Select a provider with `LIBDNS_PROVIDER_NAME` and pass its configuration as JSON
 
 | Name | Description |
 | --- | --- |
+| [akamai](#akamai) | Akamai Edge DNS is an authoritative DNS service on the Akamai platform. |
 | [alidns](#alidns) | AliDNS is a DNS hosting service by Alibaba Cloud. |
 | [autodns](#autodns) | AutoDNS is a DNS management service by InterNetX. |
 | [bunny](#bunny) | BunnyCDN provides content delivery network services. |
@@ -40,6 +41,28 @@ Select a provider with `LIBDNS_PROVIDER_NAME` and pass its configuration as JSON
 | [timeweb](#timeweb) | Timeweb provides web hosting and domain services. |
 | [transip](#transip) | TransIP provides web hosting and domain services. |
 | [vercel](#vercel) | Vercel provides web hosting and domain services. |
+
+## akamai
+
+[https://www.akamai.com/products/edge-dns](https://www.akamai.com/products/edge-dns) · [github.com/glennpratt/libdns-akamai](https://pkg.go.dev/github.com/glennpratt/libdns-akamai)
+
+Akamai Edge DNS is an authoritative DNS service on the Akamai platform.
+
+| Key | Type | Description |
+| --- | --- | --- |
+| `host` | `string` | Host is the EdgeGrid API hostname, e.g. "akab-xxxxxxxxxxxxxxxx-xxxxxxxxxxxxxxxx.luna.akamaiapis.net". |
+| `client_token` | `string` | ClientToken is the EdgeGrid API client token. |
+| `client_secret` | `string` | ClientSecret is the EdgeGrid API client secret. |
+| `access_token` | `string` | AccessToken is the EdgeGrid API access token. |
+| `account_key` | `string` | AccountKey optionally selects another account, for API clients with account-switching rights. |
+| `edgerc_path` | `string` | EdgercPath is an optional .edgerc file to load credentials from when they are not set above and not in AKAMAI_* environment variables. |
+| `edgerc_section` | `string` | EdgercSection is the .edgerc section, and the AKAMAI_{SECTION}_* environment variable prefix, to load credentials from. Defaults to "default" (plain AKAMAI_* variables). |
+| `contract_ids` | `[]string` | ContractIDs optionally limits ListZones to these contracts. |
+
+```sh
+LIBDNS_PROVIDER_NAME=akamai
+LIBDNS_PROVIDER_CONFIG='{"access_token":"","account_key":"","client_secret":"","client_token":"","contract_ids":[],"edgerc_path":"","edgerc_section":"","host":""}'
+```
 
 ## alidns
 
